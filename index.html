@@ -145,16 +145,23 @@
       gap: 8px;
     }
 
-    .voice-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .voice-box {
       background: rgba(0, 0, 0, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .voice-toggle {
@@ -171,6 +178,22 @@
       height: 18px;
       accent-color: var(--gold);
       cursor: pointer;
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .voice-select {
+      width: 100%;
+      background: #0e1c2b;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .mode-options {
@@ -351,8 +374,8 @@
     }
 
     button.btn-sm {
-      padding: 7px 12px;
-      font-size: 0.85rem;
+      padding: 7px 11px;
+      font-size: 0.84rem;
       border-radius: 9px;
     }
 
@@ -482,12 +505,20 @@
         </div>
       </div>
 
-      <div class="voice-bar">
-        <label class="voice-toggle">
-          <input type="checkbox" id="voice-enabled" checked onchange="toggleVoice()" />
-          🔊 Cantar en voz alta
-        </label>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-repeat" onclick="repeatLast()">🔁 Repetir</button>
+      <div class="voice-box">
+        <div class="voice-bar">
+          <label class="voice-toggle">
+            <input type="checkbox" id="voice-enabled" checked onchange="toggleVoice()" />
+            🔊 Cantar en voz alta
+          </label>
+          <div class="voice-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="testVoice()">▶ Probar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-repeat" onclick="repeatLast()">🔁 Repetir</button>
+          </div>
+        </div>
+        <select id="voice-select" class="voice-select" onchange="changeVoice()" aria-label="Seleccionar voz en español">
+          <option value="">Buscando voces en español...</option>
+        </select>
       </div>
 
       <div class="draw-stage">
@@ -511,14 +542,14 @@
     </section>
 
     <footer>
-      Elige una letra en Modo Anfitrión y activa la voz para que la app cante cada número.
+      Elige la voz en español que más te guste y guárdala para tus partidas.
     </footer>
   </div>
 
   <script>
     const FREE_INDEX = 12;
     const STORAGE_PLAYER = "bingo_clasico_player_v3";
-    const STORAGE_HOST = "bingo_clasico_host_v4";
+    const STORAGE_HOST = "bingo_clasico_host_v5";
 
     const RANGES = [
       { letter: "B", min: 1, max: 15 },
@@ -527,6 +558,8 @@
       { letter: "G", min: 46, max: 60 },
       { letter: "O", min: 61, max: 75 }
     ];
+
+    let availableSpanishVoices = [];
 
     let playerState = {
       cardId: null,
@@ -539,7 +572,8 @@
       pool: [],
       drawn: [],
       selectedLetter: "ALL",
-      voiceEnabled: true
+      voiceEnabled: true,
+      voiceURI: ""
     };
 
     function shuffle(arr) {
@@ -560,23 +594,83 @@
       return found ? found.letter : "";
     }
 
-    function speakBall(num) {
-      if (!hostState.voiceEnabled || !("speechSynthesis" in window)) return;
-      const letter = getLetterForNumber(num);
+    function scoreSpanishVoice(voice) {
+      const lang = (voice.lang || "").toLowerCase();
+      const name = (voice.name || "").toLowerCase();
+      let score = 0;
+      if (lang === "es-cl") score += 60;
+      else if (lang.startsWith("es-419") || lang.startsWith("es-mx") || lang.startsWith("es-us")) score += 45;
+      else if (lang.startsWith("es-es")) score += 40;
+      else if (lang.startsWith("es")) score += 30;
+      if (name.includes("natural") || name.includes("online") || name.includes("neural") || name.includes("google")) score += 20;
+      if (name.includes("paulina") || name.includes("jorge") || name.includes("diego") || name.includes("camila") || name.includes("elena")) score += 10;
+      return score;
+    }
+
+    function populateVoices() {
+      const select = document.getElementById("voice-select");
+      if (!("speechSynthesis" in window)) {
+        select.innerHTML = `<option value="">Voz no soportada en este navegador</option>`;
+        return;
+      }
+
+      const allVoices = window.speechSynthesis.getVoices() || [];
+      availableSpanishVoices = allVoices
+        .filter(v => (v.lang || "").toLowerCase().startsWith("es"))
+        .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
+
+      if (availableSpanishVoices.length === 0) {
+        select.innerHTML = `<option value="">Voz española por defecto del sistema</option>`;
+        return;
+      }
+
+      const savedExists = availableSpanishVoices.some(v => v.voiceURI === hostState.voiceURI);
+      if (!savedExists) {
+        hostState.voiceURI = availableSpanishVoices[0].voiceURI;
+        saveHost();
+      }
+
+      select.innerHTML = availableSpanishVoices
+        .map(v => `<option value="${encodeURIComponent(v.voiceURI)}">${v.name} (${v.lang})</option>`)
+        .join("");
+
+      select.value = encodeURIComponent(hostState.voiceURI);
+    }
+
+    function changeVoice() {
+      const select = document.getElementById("voice-select");
+      hostState.voiceURI = decodeURIComponent(select.value || "");
+      saveHost();
+    }
+
+    function speakText(text, force = false) {
+      if (!force && !hostState.voiceEnabled) return;
+      if (!("speechSynthesis" in window)) return;
+
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(`${letter}, ${num}`);
-      utterance.lang = "es-CL";
-      utterance.rate = 0.92;
+      const utterance = new SpeechSynthesisUtterance(text);
+      const chosen = availableSpanishVoices.find(v => v.voiceURI === hostState.voiceURI) || availableSpanishVoices[0];
+
+      if (chosen) {
+        utterance.voice = chosen;
+        utterance.lang = chosen.lang;
+      } else {
+        utterance.lang = "es-ES";
+      }
+
+      utterance.rate = 0.94;
       utterance.pitch = 1.0;
-
-      // Buscar voz en español si está disponible
-      const voices = window.speechSynthesis.getVoices();
-      const esVoice =
-        voices.find(v => v.lang.toLowerCase() === "es-cl") ||
-        voices.find(v => v.lang.toLowerCase().startsWith("es"));
-      if (esVoice) utterance.voice = esVoice;
-
       window.speechSynthesis.speak(utterance);
+    }
+
+    function speakBall(num, force = false) {
+      const letter = getLetterForNumber(num);
+      speakText(`Letra ${letter}, ${num}`, force);
+    }
+
+    function testVoice() {
+      const sample = hostState.drawn.length > 0 ? hostState.drawn[0] : 24;
+      speakBall(sample, true);
     }
 
     function toggleVoice() {
@@ -589,10 +683,7 @@
 
     function repeatLast() {
       if (hostState.drawn.length === 0) return;
-      const prev = hostState.voiceEnabled;
-      hostState.voiceEnabled = true;
-      speakBall(hostState.drawn[0]);
-      hostState.voiceEnabled = prev;
+      speakBall(hostState.drawn[0], true);
     }
 
     function switchMode(mode) {
@@ -730,7 +821,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_HOST));
         if (saved && Array.isArray(saved.pool) && Array.isArray(saved.drawn)) {
-          hostState = { selectedLetter: "ALL", voiceEnabled: true, ...saved };
+          hostState = { selectedLetter: "ALL", voiceEnabled: true, voiceURI: "", ...saved };
           renderHost();
           return;
         }
@@ -756,7 +847,7 @@
       hostState.drawn.unshift(nextNum);
       saveHost();
       renderHost();
-      speakBall(nextNum);
+      speakBall(nextNum, false);
     }
 
     function resetHost(ask = true) {
@@ -769,7 +860,8 @@
         pool: shuffle(nums),
         drawn: [],
         selectedLetter: hostState.selectedLetter || "ALL",
-        voiceEnabled: hostState.voiceEnabled !== undefined ? hostState.voiceEnabled : true
+        voiceEnabled: hostState.voiceEnabled !== undefined ? hostState.voiceEnabled : true,
+        voiceURI: hostState.voiceURI || ""
       };
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       saveHost();
@@ -829,9 +921,9 @@
       });
     }
 
-    // Precargar voces en algunos navegadores
     if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
     }
 
     loadPlayer();
