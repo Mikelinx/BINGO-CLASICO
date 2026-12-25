@@ -11,7 +11,6 @@
       --card-light: #f7f9fc;
       --accent: #e03e2d;
       --gold: #f2b830;
-      --teal: #1d7874;
       --text: #f5f7fa;
       --muted: #a9bacb;
     }
@@ -96,8 +95,7 @@
       display: block;
     }
 
-    /* SELECTOR DE MODALIDAD */
-    .mode-box {
+    .control-box {
       background: rgba(0, 0, 0, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
@@ -105,7 +103,7 @@
       margin-bottom: 14px;
     }
 
-    .mode-label {
+    .control-label {
       font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 8px;
@@ -114,10 +112,43 @@
       letter-spacing: 0.5px;
     }
 
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 0;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #182028;
+      border-color: var(--gold);
+    }
+
+    .filter-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .mode-options {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .mode-btn {
@@ -125,11 +156,10 @@
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       border-radius: 10px;
-      padding: 8px 6px;
-      font-size: 0.82rem;
+      padding: 9px 8px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .mode-btn.active {
@@ -138,36 +168,6 @@
       border-color: var(--gold);
     }
 
-    .letter-picker {
-      display: none;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .letter-picker.show {
-      display: grid;
-    }
-
-    .letter-btn {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 8px 0;
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .letter-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--gold);
-    }
-
-    /* MODO JUGADOR */
     .player-meta {
       display: flex;
       justify-content: space-between;
@@ -201,18 +201,6 @@
       text-align: center;
       padding: 8px 0;
       border-radius: 10px;
-      opacity: 0.95;
-      transition: all 0.2s ease;
-    }
-
-    .bingo-letter.dimmed {
-      opacity: 0.35;
-    }
-
-    .bingo-letter.target {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 0 0 2px var(--gold);
     }
 
     .board {
@@ -235,20 +223,11 @@
       font-weight: 800;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.1s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+      transition: transform 0.1s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     .cell:active {
       transform: scale(0.95);
-    }
-
-    .cell.dimmed {
-      opacity: 0.42;
-    }
-
-    .cell.target-col {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(242, 184, 48, 0.5);
     }
 
     .cell.free {
@@ -280,7 +259,6 @@
       display: block;
     }
 
-    /* MODO ANFITRIÓN */
     .draw-stage {
       background: rgba(0, 0, 0, 0.28);
       border: 2px dashed rgba(242, 184, 48, 0.45);
@@ -421,19 +399,11 @@
 
     <!-- MODO JUGADOR -->
     <section class="panel active" id="panel-player">
-      <div class="mode-box">
-        <div class="mode-label">Modalidad de victoria</div>
+      <div class="control-box">
+        <div class="control-label">Objetivo de victoria</div>
         <div class="mode-options">
-          <button type="button" class="mode-btn" id="mode-letter" onclick="setWinMode('letter')">Por letra</button>
-          <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Por línea</button>
-          <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola llena</button>
-        </div>
-        <div class="letter-picker" id="letter-picker">
-          <button type="button" class="letter-btn" data-col="0" onclick="setTargetLetter(0)">B</button>
-          <button type="button" class="letter-btn" data-col="1" onclick="setTargetLetter(1)">I</button>
-          <button type="button" class="letter-btn" data-col="2" onclick="setTargetLetter(2)">N</button>
-          <button type="button" class="letter-btn" data-col="3" onclick="setTargetLetter(3)">G</button>
-          <button type="button" class="letter-btn" data-col="4" onclick="setTargetLetter(4)">O</button>
+          <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Línea / Bingo</button>
+          <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola completa</button>
         </div>
       </div>
 
@@ -444,12 +414,12 @@
 
       <div class="win-banner" id="win-banner"></div>
 
-      <div class="bingo-header" id="bingo-header">
-        <div class="bingo-letter" data-col="0">B</div>
-        <div class="bingo-letter" data-col="1">I</div>
-        <div class="bingo-letter" data-col="2">N</div>
-        <div class="bingo-letter" data-col="3">G</div>
-        <div class="bingo-letter" data-col="4">O</div>
+      <div class="bingo-header">
+        <div class="bingo-letter">B</div>
+        <div class="bingo-letter">I</div>
+        <div class="bingo-letter">N</div>
+        <div class="bingo-letter">G</div>
+        <div class="bingo-letter">O</div>
       </div>
 
       <div class="board" id="board"></div>
@@ -462,6 +432,22 @@
 
     <!-- MODO ANFITRIÓN -->
     <section class="panel" id="panel-host">
+      <div class="control-box">
+        <div class="control-label">Elegir letra del sorteo</div>
+        <div class="filter-grid">
+          <button type="button" class="filter-btn active" data-letter="ALL" onclick="setHostLetter('ALL')">Todas</button>
+          <button type="button" class="filter-btn" data-letter="B" onclick="setHostLetter('B')">B</button>
+          <button type="button" class="filter-btn" data-letter="I" onclick="setHostLetter('I')">I</button>
+          <button type="button" class="filter-btn" data-letter="N" onclick="setHostLetter('N')">N</button>
+          <button type="button" class="filter-btn" data-letter="G" onclick="setHostLetter('G')">G</button>
+          <button type="button" class="filter-btn" data-letter="O" onclick="setHostLetter('O')">O</button>
+        </div>
+        <div class="filter-note">
+          <span id="letter-range-info">Rango: 1–75</span>
+          <span id="letter-remaining-info">Restantes: 75</span>
+        </div>
+      </div>
+
       <div class="draw-stage">
         <div class="ball">
           <span class="col" id="draw-col">--</span>
@@ -483,14 +469,14 @@
     </section>
 
     <footer>
-      Cada jugador marca su cartón en su celular; el anfitrión canta el bombo.
+      Elige una letra en Modo Anfitrión para cantar solo ese rango sin repetir.
     </footer>
   </div>
 
   <script>
     const FREE_INDEX = 12;
-    const STORAGE_PLAYER = "bingo_clasico_player_v2";
-    const STORAGE_HOST = "bingo_clasico_host_v1";
+    const STORAGE_PLAYER = "bingo_clasico_player_v3";
+    const STORAGE_HOST = "bingo_clasico_host_v3";
 
     const RANGES = [
       { letter: "B", min: 1, max: 15 },
@@ -504,13 +490,13 @@
       cardId: null,
       grid: [],
       marked: [],
-      winMode: "full",      // "letter" | "line" | "full"
-      targetCol: 0          // 0=B, 1=I, 2=N, 3=G, 4=O
+      winMode: "full"
     };
 
     let hostState = {
       pool: [],
-      drawn: []
+      drawn: [],
+      selectedLetter: "ALL" // "ALL" | "B" | "I" | "N" | "G" | "O"
     };
 
     function shuffle(arr) {
@@ -520,6 +506,10 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function getRangeByLetter(letter) {
+      return RANGES.find(r => r.letter === letter) || null;
     }
 
     function getLetterForNumber(num) {
@@ -540,10 +530,10 @@
       renderPlayer();
     }
 
-    function setTargetLetter(col) {
-      playerState.targetCol = col;
-      savePlayer();
-      renderPlayer();
+    function setHostLetter(letter) {
+      hostState.selectedLetter = letter;
+      saveHost();
+      renderHost();
     }
 
     /* ---------- JUGADOR ---------- */
@@ -551,11 +541,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_PLAYER));
         if (saved && Array.isArray(saved.grid) && saved.grid.length === 25) {
-          playerState = {
-            winMode: "full",
-            targetCol: 0,
-            ...saved
-          };
+          playerState = { winMode: "full", ...saved };
           renderPlayer();
           return;
         }
@@ -612,20 +598,9 @@
 
     function checkWin() {
       const isMarked = (i) => playerState.marked.includes(i);
-
-      if (playerState.winMode === "letter") {
-        const c = playerState.targetCol;
-        const letter = RANGES[c].letter;
-        const won = [0, 1, 2, 3, 4].every(r => isMarked(r * 5 + c));
-        return won ? `🏆 ¡BINGO! ¡Letra ${letter} completa!` : "";
-      }
-
-      if (playerState.winMode === "full") {
-        return playerState.marked.length === 25 ? "🏆 ¡BINGO COMPLETO! ¡Cartola llena!" : "";
-      }
-
-      // Modo "line"
       if (playerState.marked.length === 25) return "🏆 ¡BINGO COMPLETO! ¡Cartola llena!";
+      if (playerState.winMode === "full") return "";
+
       for (let r = 0; r < 5; r++) {
         if ([0, 1, 2, 3, 4].every(c => isMarked(r * 5 + c))) {
           return "🎉 ¡LÍNEA HORIZONTAL!";
@@ -644,55 +619,19 @@
 
     function renderPlayer() {
       document.getElementById("card-id").textContent = playerState.cardId;
-
-      // Actualizar botones de modalidad
-      document.getElementById("mode-letter").classList.toggle("active", playerState.winMode === "letter");
+      document.getElementById("marked-count").textContent = `${playerState.marked.length} / 25 marcados`;
       document.getElementById("mode-line").classList.toggle("active", playerState.winMode === "line");
       document.getElementById("mode-full").classList.toggle("active", playerState.winMode === "full");
-
-      const letterPicker = document.getElementById("letter-picker");
-      letterPicker.classList.toggle("show", playerState.winMode === "letter");
-      letterPicker.querySelectorAll(".letter-btn").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.col) === playerState.targetCol);
-      });
-
-      // Contador contextual
-      const badgeEl = document.getElementById("marked-count");
-      if (playerState.winMode === "letter") {
-        const c = playerState.targetCol;
-        const count = [0, 1, 2, 3, 4].filter(r => playerState.marked.includes(r * 5 + c)).length;
-        badgeEl.textContent = `Letra ${RANGES[c].letter}: ${count} / 5`;
-      } else {
-        badgeEl.textContent = `${playerState.marked.length} / 25 marcados`;
-      }
-
-      // Encabezado B-I-N-G-O
-      document.querySelectorAll("#bingo-header .bingo-letter").forEach(el => {
-        const col = Number(el.dataset.col);
-        el.classList.remove("target", "dimmed");
-        if (playerState.winMode === "letter") {
-          el.classList.add(col === playerState.targetCol ? "target" : "dimmed");
-        }
-      });
 
       const boardEl = document.getElementById("board");
       boardEl.innerHTML = "";
 
       playerState.grid.forEach((val, idx) => {
-        const col = idx % 5;
         const btn = document.createElement("button");
         btn.type = "button";
         const isFree = val === "FREE";
         const isMarked = playerState.marked.includes(idx);
-
-        let cls = "cell";
-        if (isFree) cls += " free";
-        if (isMarked) cls += " marked";
-        if (playerState.winMode === "letter") {
-          cls += col === playerState.targetCol ? " target-col" : " dimmed";
-        }
-
-        btn.className = cls;
+        btn.className = "cell" + (isFree ? " free" : "") + (isMarked ? " marked" : "");
         btn.textContent = isFree ? "FREE" : val;
         btn.onclick = () => toggleCell(idx);
         boardEl.appendChild(btn);
@@ -713,7 +652,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_HOST));
         if (saved && Array.isArray(saved.pool) && Array.isArray(saved.drawn)) {
-          hostState = saved;
+          hostState = { selectedLetter: "ALL", ...saved };
           renderHost();
           return;
         }
@@ -725,9 +664,17 @@
       localStorage.setItem(STORAGE_HOST, JSON.stringify(hostState));
     }
 
+    function getFilteredPool() {
+      if (hostState.selectedLetter === "ALL") return hostState.pool;
+      return hostState.pool.filter(n => getLetterForNumber(n) === hostState.selectedLetter);
+    }
+
     function drawNext() {
-      if (hostState.pool.length === 0) return;
-      const nextNum = hostState.pool.pop();
+      const filtered = getFilteredPool();
+      if (filtered.length === 0) return;
+      const nextNum = filtered[filtered.length - 1];
+      const poolIdx = hostState.pool.lastIndexOf(nextNum);
+      if (poolIdx >= 0) hostState.pool.splice(poolIdx, 1);
       hostState.drawn.unshift(nextNum);
       saveHost();
       renderHost();
@@ -741,13 +688,27 @@
       for (let n = 1; n <= 75; n++) nums.push(n);
       hostState = {
         pool: shuffle(nums),
-        drawn: []
+        drawn: [],
+        selectedLetter: hostState.selectedLetter || "ALL"
       };
       saveHost();
       renderHost();
     }
 
     function renderHost() {
+      const selected = hostState.selectedLetter;
+      const filteredPool = getFilteredPool();
+      const range = getRangeByLetter(selected);
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.letter === selected);
+      });
+
+      document.getElementById("letter-range-info").textContent =
+        selected === "ALL" ? "Rango: 1–75" : `Letra ${selected}: ${range.min}–${range.max}`;
+      document.getElementById("letter-remaining-info").textContent =
+        `Restantes en letra: ${filteredPool.length}`;
+
       const colEl = document.getElementById("draw-col");
       const numEl = document.getElementById("draw-num");
       const subEl = document.getElementById("draw-sub");
@@ -756,19 +717,23 @@
       const historyEl = document.getElementById("history-grid");
 
       progressEl.textContent = `${hostState.drawn.length} / 75`;
-      btnDraw.disabled = hostState.pool.length === 0;
+      btnDraw.disabled = filteredPool.length === 0;
 
       if (hostState.drawn.length === 0) {
         colEl.textContent = "--";
         numEl.textContent = "--";
-        subEl.textContent = `Quedan ${hostState.pool.length} balotas en el bombo`;
+        subEl.textContent = selected === "ALL"
+          ? `Quedan ${hostState.pool.length} balotas en el bombo`
+          : `Quedan ${filteredPool.length} balotas en la letra ${selected}`;
       } else {
         const latest = hostState.drawn[0];
         colEl.textContent = getLetterForNumber(latest);
         numEl.textContent = latest;
-        subEl.textContent = hostState.pool.length > 0
-          ? `Quedan ${hostState.pool.length} balotas por salir`
-          : "¡Ya salieron las 75 balotas!";
+        subEl.textContent = filteredPool.length > 0
+          ? `Quedan ${filteredPool.length} balotas disponibles para "${selected === "ALL" ? "Todas" : selected}"`
+          : selected === "ALL"
+            ? "¡Ya salieron las 75 balotas!"
+            : `¡Ya salieron todas las balotas de la letra ${selected}!`;
       }
 
       historyEl.innerHTML = "";
