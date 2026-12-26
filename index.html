@@ -11,7 +11,7 @@
     :root {
       --bg-deep: #07111e;
       --bg-mid: #0f253d;
-      --surface: rgba(16, 36, 60, 0.82);
+      --surface: rgba(16, 36, 60, 0.84);
       --surface-strong: rgba(21, 47, 78, 0.96);
       --border: rgba(255, 255, 255, 0.12);
       --paper: #fcfaf5;
@@ -46,7 +46,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 28px;
+      padding: 18px 14px 32px;
       overflow-x: hidden;
     }
 
@@ -70,7 +70,7 @@
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
       position: relative;
       z-index: 2;
     }
@@ -164,12 +164,110 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* FILA SUPERIOR DE NÚMEROS NOMBRADOS */
+    .called-strip-box {
+      background: rgba(6, 15, 27, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .called-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .called-strip-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+    }
+
+    .called-quick-add {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .called-input {
+      width: 86px;
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .called-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      min-height: 36px;
+      align-items: center;
+      scrollbar-width: thin;
+    }
+
+    .called-empty {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .called-pill {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: "Outfit", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .called-pill[data-col="B"] { border-bottom: 3px solid #3b82f6; }
+    .called-pill[data-col="I"] { border-bottom: 3px solid #8b5cf6; }
+    .called-pill[data-col="N"] { border-bottom: 3px solid #10b981; }
+    .called-pill[data-col="G"] { border-bottom: 3px solid #f59e0b; }
+    .called-pill[data-col="O"] { border-bottom: 3px solid #f43f5e; }
+
+    .called-pill.latest {
+      background: linear-gradient(135deg, #ff595e, #e11d48);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .controls-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .controls-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .control-box, .voice-box {
       background: rgba(6, 15, 27, 0.46);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px;
       margin-bottom: 14px;
+    }
+
+    .controls-top .control-box {
+      margin-bottom: 0;
     }
 
     .control-label {
@@ -181,31 +279,181 @@
       letter-spacing: 0.9px;
     }
 
-    .mode-options {
+    .mode-options, .count-options {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .mode-btn {
+    .mode-options {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .count-options {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mode-btn, .count-btn {
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-family: "Outfit", sans-serif;
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.16s ease;
     }
 
-    .mode-btn.active {
+    .mode-btn.active, .count-btn.active {
       background: linear-gradient(135deg, var(--gold), var(--gold-deep));
       color: #191303;
       border-color: transparent;
       box-shadow: 0 6px 16px rgba(255, 202, 58, 0.28);
     }
 
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cards-grid.multi {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid.multi {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-sheet {
+      background: rgba(6, 15, 27, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .player-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      gap: 6px;
+    }
+
+    .badge {
+      background: rgba(255, 202, 58, 0.16);
+      border: 1px solid rgba(255, 202, 58, 0.35);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .bingo-header {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .bingo-letter {
+      font-family: "Outfit", sans-serif;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-align: center;
+      padding: 6px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .bingo-letter:nth-child(1) { background: linear-gradient(180deg, #3b82f6, var(--col-b)); }
+    .bingo-letter:nth-child(2) { background: linear-gradient(180deg, #8b5cf6, var(--col-i)); }
+    .bingo-letter:nth-child(3) { background: linear-gradient(180deg, #10b981, var(--col-n)); }
+    .bingo-letter:nth-child(4) { background: linear-gradient(180deg, #f59e0b, var(--col-g)); }
+    .bingo-letter:nth-child(5) { background: linear-gradient(180deg, #f43f5e, var(--col-o)); }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .cell {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid transparent;
+      border-radius: 11px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(0.95rem, 3.6vw, 1.32rem);
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 3px 0 rgba(15, 37, 61, 0.28);
+      transition: transform 0.1s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .cell:active {
+      transform: translateY(2px);
+    }
+
+    .cell.free {
+      background: linear-gradient(160deg, #fef3c7, #fde68a);
+      color: #78350f;
+      font-size: clamp(0.62rem, 2.2vw, 0.78rem);
+      letter-spacing: 0.4px;
+    }
+
+    .cell.marked {
+      background: linear-gradient(160deg, #ff595e, #e11d48);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 3px 0 #9f1239;
+    }
+
+    .win-banner {
+      display: none;
+      background: linear-gradient(135deg, #ffca3a, #f59e0b);
+      color: #1c1302;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(255, 202, 58, 0.28);
+    }
+
+    .win-banner.show {
+      display: block;
+      animation: popIn 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ANFITRIÓN */
     .filter-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -222,14 +470,11 @@
       font-size: 0.95rem;
       font-weight: 900;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .filter-btn.active {
-      transform: translateY(-1px);
       color: #fff;
       border-color: rgba(255, 255, 255, 0.55);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
     }
 
     .filter-btn[data-letter="ALL"].active { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #191303; }
@@ -295,117 +540,6 @@
       font-weight: 600;
     }
 
-    .player-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .badge {
-      background: rgba(255, 202, 58, 0.16);
-      border: 1px solid rgba(255, 202, 58, 0.35);
-      color: var(--gold);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
-
-    .bingo-header {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 7px;
-    }
-
-    .bingo-letter {
-      font-family: "Outfit", sans-serif;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.25rem;
-      text-align: center;
-      padding: 8px 0;
-      border-radius: 12px;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
-    }
-
-    .bingo-letter:nth-child(1) { background: linear-gradient(180deg, #3b82f6, var(--col-b)); }
-    .bingo-letter:nth-child(2) { background: linear-gradient(180deg, #8b5cf6, var(--col-i)); }
-    .bingo-letter:nth-child(3) { background: linear-gradient(180deg, #10b981, var(--col-n)); }
-    .bingo-letter:nth-child(4) { background: linear-gradient(180deg, #f59e0b, var(--col-g)); }
-    .bingo-letter:nth-child(5) { background: linear-gradient(180deg, #f43f5e, var(--col-o)); }
-
-    .board {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .cell {
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid transparent;
-      border-radius: 14px;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(1.15rem, 4.7vw, 1.55rem);
-      font-weight: 800;
-      cursor: pointer;
-      user-select: none;
-      box-shadow: 0 4px 0 rgba(15, 37, 61, 0.28);
-      transition: transform 0.1s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .cell:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(15, 37, 61, 0.28);
-    }
-
-    .cell.free {
-      background: linear-gradient(160deg, #fef3c7, #fde68a);
-      color: #78350f;
-      font-size: clamp(0.72rem, 2.7vw, 0.88rem);
-      letter-spacing: 0.6px;
-    }
-
-    .cell.marked {
-      background: linear-gradient(160deg, #ff595e, #e11d48);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 4px 0 #9f1239;
-    }
-
-    .win-banner {
-      display: none;
-      background: linear-gradient(135deg, #ffca3a, #f59e0b);
-      color: #1c1302;
-      text-align: center;
-      padding: 13px 14px;
-      border-radius: 14px;
-      font-family: "Outfit", sans-serif;
-      font-weight: 900;
-      font-size: 1.12rem;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(255, 202, 58, 0.32);
-    }
-
-    .win-banner.show {
-      display: block;
-      animation: popIn 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
     .draw-stage {
       background:
         radial-gradient(circle at 50% 35%, rgba(255, 202, 58, 0.14), transparent 65%),
@@ -437,7 +571,6 @@
         0 14px 28px rgba(0, 0, 0, 0.48);
       margin-bottom: 10px;
       border: 4px solid rgba(255, 255, 255, 0.85);
-      transition: border-color 0.25s ease;
     }
 
     .ball.pop {
@@ -454,7 +587,6 @@
       font-size: 0.95rem;
       font-weight: 900;
       line-height: 1;
-      letter-spacing: 0.5px;
     }
 
     .ball .num {
@@ -507,18 +639,18 @@
     button.btn {
       border: none;
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: "Outfit", sans-serif;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.1s ease, opacity 0.2s ease;
     }
 
     button.btn-sm {
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 9px;
     }
 
     button.btn:active {
@@ -601,7 +733,7 @@
 
   <div class="container">
     <header>
-      <div class="brand-pill">✨ Edición Digital · Sin Cartones</div>
+      <div class="brand-pill">✨ Edición Digital · Hasta 4 Cartones</div>
       <h1>Bingo Clásico 1–75</h1>
       <p>B-I-N-G-O · Cartón 5×5 con voz y filtro por letra</p>
     </header>
@@ -613,34 +745,48 @@
 
     <!-- MODO JUGADOR -->
     <section class="panel active" id="panel-player">
-      <div class="control-box">
-        <div class="control-label">Objetivo de victoria</div>
-        <div class="mode-options">
-          <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Línea / Bingo</button>
-          <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola completa</button>
+      <!-- Fila superior de números nombrados -->
+      <div class="called-strip-box">
+        <div class="called-strip-head">
+          <span class="called-strip-title">📣 Números nombrados (<span id="called-count">0</span>)</span>
+          <div class="called-quick-add">
+            <input type="number" min="1" max="75" id="manual-num" class="called-input" placeholder="1–75" onkeydown="if(event.key==='Enter') addManualCalled()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addManualCalled()">+ Anotar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearCalledStrip()">Limpiar</button>
+          </div>
+        </div>
+        <div class="called-row" id="called-row">
+          <span class="called-empty">Aún no se registran números nombrados.</span>
         </div>
       </div>
 
-      <div class="player-meta">
-        <span>Cartón #<strong id="card-id">----</strong></span>
-        <span class="badge" id="marked-count">1 / 25 marcados</span>
+      <div class="controls-top">
+        <div class="control-box">
+          <div class="control-label">Cantidad de cartones</div>
+          <div class="count-options">
+            <button type="button" class="count-btn active" data-count="1" onclick="setCardCount(1)">1</button>
+            <button type="button" class="count-btn" data-count="2" onclick="setCardCount(2)">2</button>
+            <button type="button" class="count-btn" data-count="3" onclick="setCardCount(3)">3</button>
+            <button type="button" class="count-btn" data-count="4" onclick="setCardCount(4)">4</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">Objetivo de victoria</div>
+          <div class="mode-options">
+            <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Línea / Bingo</button>
+            <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola llena</button>
+          </div>
+        </div>
       </div>
 
       <div class="win-banner" id="win-banner"></div>
 
-      <div class="bingo-header">
-        <div class="bingo-letter">B</div>
-        <div class="bingo-letter">I</div>
-        <div class="bingo-letter">N</div>
-        <div class="bingo-letter">G</div>
-        <div class="bingo-letter">O</div>
-      </div>
-
-      <div class="board" id="board"></div>
+      <div class="cards-grid" id="cards-grid"></div>
 
       <div class="actions">
-        <button class="btn btn-secondary" onclick="clearMarks()">Limpiar marcas</button>
-        <button class="btn btn-primary" onclick="newCard()">Nuevo cartón</button>
+        <button class="btn btn-secondary" onclick="clearAllMarks()">Limpiar marcas</button>
+        <button class="btn btn-primary" onclick="newAllCards()">Nuevos cartones</button>
       </div>
     </section>
 
@@ -703,13 +849,14 @@
     </section>
 
     <footer>
-      Cada celular abre el enlace y recibe su cartón único · Voz configurable en Anfitrión.
+      Hasta 4 cartones por jugador · Fila superior con historial de números nombrados.
     </footer>
   </div>
 
   <script>
     const FREE_INDEX = 12;
-    const STORAGE_PLAYER = "bingo_clasico_player_v4";
+    const MAX_CARDS = 4;
+    const STORAGE_PLAYER = "bingo_clasico_player_v5";
     const STORAGE_HOST = "bingo_clasico_host_v6";
 
     const RANGES = [
@@ -720,14 +867,16 @@
       { letter: "O", min: 61, max: 75 }
     ];
 
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("bingo_clasico_sync_v1") : null;
+
     let availableSpanishVoices = [];
-    let lastWinMessage = "";
+    let lastWinSignature = "";
 
     let playerState = {
-      cardId: null,
-      grid: [],
-      marked: [],
-      winMode: "full"
+      cardCount: 1,
+      winMode: "full",
+      cards: [],          // hasta 4 cartones: { cardId, grid, marked }
+      calledNums: []      // fila superior de números nombrados (más reciente primero)
     };
 
     let hostState = {
@@ -756,6 +905,28 @@
       return found ? found.letter : "";
     }
 
+    function createSingleCard() {
+      const cols = RANGES.map(range => {
+        const nums = [];
+        for (let n = range.min; n <= range.max; n++) nums.push(n);
+        return shuffle(nums).slice(0, 5);
+      });
+
+      const grid = [];
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 5; col++) {
+          const idx = row * 5 + col;
+          grid.push(idx === FREE_INDEX ? "FREE" : cols[col][row]);
+        }
+      }
+
+      return {
+        cardId: Math.floor(1000 + Math.random() * 9000),
+        grid,
+        marked: [FREE_INDEX]
+      };
+    }
+
     /* ---------- PARTÍCULAS DE FONDO ---------- */
     (function initBackgroundParticles() {
       const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -768,7 +939,6 @@
         "rgba(255, 202, 58, 0.65)",
         "rgba(244, 63, 94, 0.55)"
       ];
-
       let particles = [];
 
       function resize() {
@@ -779,8 +949,8 @@
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
           r: 1.4 + Math.random() * 3.1,
-          vx: (-0.28 + Math.random() * 0.56),
-          vy: (-0.36 - Math.random() * 0.35),
+          vx: -0.28 + Math.random() * 0.56,
+          vy: -0.36 - Math.random() * 0.35,
           alpha: 0.25 + Math.random() * 0.5,
           phase: Math.random() * Math.PI * 2,
           color: palette[Math.floor(Math.random() * palette.length)]
@@ -794,10 +964,7 @@
             p.x += p.vx;
             p.y += p.vy;
             p.phase += 0.025;
-            if (p.y < -12) {
-              p.y = canvas.height + 12;
-              p.x = Math.random() * canvas.width;
-            }
+            if (p.y < -12) { p.y = canvas.height + 12; p.x = Math.random() * canvas.width; }
             if (p.x < -12) p.x = canvas.width + 12;
             if (p.x > canvas.width + 12) p.x = -12;
           }
@@ -853,11 +1020,8 @@
           ctx.restore();
         });
         frames++;
-        if (frames < 130) {
-          requestAnimationFrame(tick);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+        if (frames < 130) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       requestAnimationFrame(tick);
     }
@@ -890,13 +1054,11 @@
         select.innerHTML = `<option value="">Voz española por defecto del sistema</option>`;
         return;
       }
-
       const savedExists = availableSpanishVoices.some(v => v.voiceURI === hostState.voiceURI);
       if (!savedExists) {
         hostState.voiceURI = availableSpanishVoices[0].voiceURI;
         saveHost();
       }
-
       select.innerHTML = availableSpanishVoices
         .map(v => `<option value="${encodeURIComponent(v.voiceURI)}">${v.name} (${v.lang})</option>`)
         .join("");
@@ -904,8 +1066,7 @@
     }
 
     function changeVoice() {
-      const select = document.getElementById("voice-select");
-      hostState.voiceURI = decodeURIComponent(select.value || "");
+      hostState.voiceURI = decodeURIComponent(document.getElementById("voice-select").value || "");
       saveHost();
     }
 
@@ -950,80 +1111,124 @@
       document.getElementById("panel-host").classList.toggle("active", mode === "host");
     }
 
-    function setWinMode(winMode) {
-      playerState.winMode = winMode;
-      savePlayer();
-      renderPlayer();
-    }
-
-    function setHostLetter(letter) {
-      hostState.selectedLetter = letter;
-      saveHost();
-      renderHost();
-    }
-
     /* ---------- JUGADOR ---------- */
     function loadPlayer() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_PLAYER));
-        if (saved && Array.isArray(saved.grid) && saved.grid.length === 25) {
-          playerState = { winMode: "full", ...saved };
+        if (saved && Array.isArray(saved.cards) && saved.cards.length > 0) {
+          playerState = {
+            cardCount: Math.min(MAX_CARDS, Math.max(1, saved.cardCount || 1)),
+            winMode: saved.winMode || "full",
+            cards: saved.cards.slice(0, MAX_CARDS),
+            calledNums: Array.isArray(saved.calledNums) ? saved.calledNums : []
+          };
+          while (playerState.cards.length < MAX_CARDS) {
+            playerState.cards.push(createSingleCard());
+          }
           renderPlayer();
           return;
         }
       } catch (e) {}
-      newCard();
+
+      playerState.cards = Array.from({ length: MAX_CARDS }, createSingleCard);
+      savePlayer();
+      renderPlayer();
     }
 
     function savePlayer() {
       localStorage.setItem(STORAGE_PLAYER, JSON.stringify(playerState));
     }
 
-    function newCard() {
-      const cols = RANGES.map(range => {
-        const nums = [];
-        for (let n = range.min; n <= range.max; n++) nums.push(n);
-        return shuffle(nums).slice(0, 5);
-      });
+    function setCardCount(count) {
+      playerState.cardCount = Math.min(MAX_CARDS, Math.max(1, count));
+      savePlayer();
+      renderPlayer();
+    }
 
-      const grid = [];
-      for (let row = 0; row < 5; row++) {
-        for (let col = 0; col < 5; col++) {
-          const idx = row * 5 + col;
-          grid.push(idx === FREE_INDEX ? "FREE" : cols[col][row]);
-        }
+    function setWinMode(winMode) {
+      playerState.winMode = winMode;
+      savePlayer();
+      renderPlayer();
+    }
+
+    function pushCalledNumber(num) {
+      const n = Number(num);
+      if (!Number.isInteger(n) || n < 1 || n > 75) return;
+      playerState.calledNums = [n, ...playerState.calledNums.filter(x => x !== n)];
+      savePlayer();
+      renderCalledStrip();
+    }
+
+    function addManualCalled() {
+      const input = document.getElementById("manual-num");
+      const n = Number(input.value);
+      if (!Number.isInteger(n) || n < 1 || n > 75) return;
+      pushCalledNumber(n);
+      input.value = "";
+      input.focus();
+    }
+
+    function clearCalledStrip() {
+      playerState.calledNums = [];
+      savePlayer();
+      renderCalledStrip();
+    }
+
+    function renderCalledStrip() {
+      const row = document.getElementById("called-row");
+      const countEl = document.getElementById("called-count");
+      countEl.textContent = playerState.calledNums.length;
+
+      if (playerState.calledNums.length === 0) {
+        row.innerHTML = `<span class="called-empty">Aún no se registran números nombrados.</span>`;
+        return;
       }
 
-      lastWinMessage = "";
-      playerState = {
-        ...playerState,
-        cardId: Math.floor(1000 + Math.random() * 9000),
-        grid,
-        marked: [FREE_INDEX]
-      };
+      row.innerHTML = playerState.calledNums.map((num, idx) => {
+        const letter = getLetterForNumber(num);
+        return `<span class="called-pill ${idx === 0 ? "latest" : ""}" data-col="${letter}">${letter}-${num}</span>`;
+      }).join("");
+    }
+
+    function newCardAt(index) {
+      playerState.cards[index] = createSingleCard();
       savePlayer();
       renderPlayer();
     }
 
-    function clearMarks() {
-      lastWinMessage = "";
-      playerState.marked = [FREE_INDEX];
+    function clearCardAt(index) {
+      playerState.cards[index].marked = [FREE_INDEX];
       savePlayer();
       renderPlayer();
     }
 
-    function toggleCell(idx) {
-      if (idx === FREE_INDEX) return;
-      const pos = playerState.marked.indexOf(idx);
-      if (pos >= 0) playerState.marked.splice(pos, 1);
-      else playerState.marked.push(idx);
+    function newAllCards() {
+      playerState.cards = Array.from({ length: MAX_CARDS }, createSingleCard);
+      lastWinSignature = "";
       savePlayer();
       renderPlayer();
     }
 
-    function checkWin() {
-      const isMarked = (i) => playerState.marked.includes(i);
-      if (playerState.marked.length === 25) return "🏆 ¡BINGO COMPLETO! ¡Cartola llena!";
+    function clearAllMarks() {
+      playerState.cards.forEach(c => { c.marked = [FREE_INDEX]; });
+      lastWinSignature = "";
+      savePlayer();
+      renderPlayer();
+    }
+
+    function toggleCell(cardIdx, cellIdx) {
+      if (cellIdx === FREE_INDEX) return;
+      const marked = playerState.cards[cardIdx].marked;
+      const pos = marked.indexOf(cellIdx);
+      if (pos >= 0) marked.splice(pos, 1);
+      else marked.push(cellIdx);
+      savePlayer();
+      renderPlayer();
+    }
+
+    function checkCardWin(card) {
+      const isMarked = (i) => card.marked.includes(i);
+      if (card.marked.length === 25) return "🏆 ¡BINGO COMPLETO!";
       if (playerState.winMode === "full") return "";
 
       for (let r = 0; r < 5; r++) {
@@ -1039,36 +1244,73 @@
     }
 
     function renderPlayer() {
-      document.getElementById("card-id").textContent = playerState.cardId;
-      document.getElementById("marked-count").textContent = `${playerState.marked.length} / 25 marcados`;
+      renderCalledStrip();
+
+      document.querySelectorAll(".count-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.count) === playerState.cardCount);
+      });
       document.getElementById("mode-line").classList.toggle("active", playerState.winMode === "line");
       document.getElementById("mode-full").classList.toggle("active", playerState.winMode === "full");
 
-      const boardEl = document.getElementById("board");
-      boardEl.innerHTML = "";
+      const gridEl = document.getElementById("cards-grid");
+      gridEl.classList.toggle("multi", playerState.cardCount >= 2);
+      gridEl.innerHTML = "";
 
-      playerState.grid.forEach((val, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isFree = val === "FREE";
-        const isMarked = playerState.marked.includes(idx);
-        btn.className = "cell" + (isFree ? " free" : "") + (isMarked ? " marked" : "");
-        btn.textContent = isFree ? "FREE" : val;
-        btn.onclick = () => toggleCell(idx);
-        boardEl.appendChild(btn);
-      });
+      const winners = [];
+
+      for (let cIdx = 0; cIdx < playerState.cardCount; cIdx++) {
+        const card = playerState.cards[cIdx];
+        const winMsg = checkCardWin(card);
+        if (winMsg) winners.push(`Cartón #${card.cardId}: ${winMsg}`);
+
+        const sheet = document.createElement("div");
+        sheet.className = "card-sheet";
+
+        sheet.innerHTML = `
+          <div class="player-meta">
+            <span>Cartón ${cIdx + 1} · #<strong>${card.cardId}</strong></span>
+            <span class="badge">${card.marked.length} / 25</span>
+          </div>
+          <div class="bingo-header">
+            <div class="bingo-letter">B</div>
+            <div class="bingo-letter">I</div>
+            <div class="bingo-letter">N</div>
+            <div class="bingo-letter">G</div>
+            <div class="bingo-letter">O</div>
+          </div>
+          <div class="board" id="board-${cIdx}"></div>
+          <div class="mini-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearCardAt(${cIdx})">Limpiar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="newCardAt(${cIdx})">Renovar</button>
+          </div>
+        `;
+
+        gridEl.appendChild(sheet);
+
+        const boardEl = sheet.querySelector(`#board-${cIdx}`);
+        card.grid.forEach((val, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isFree = val === "FREE";
+          const isMarked = card.marked.includes(idx);
+          btn.className = "cell" + (isFree ? " free" : "") + (isMarked ? " marked" : "");
+          btn.textContent = isFree ? "FREE" : val;
+          btn.onclick = () => toggleCell(cIdx, idx);
+          boardEl.appendChild(btn);
+        });
+      }
 
       const banner = document.getElementById("win-banner");
-      const msg = checkWin();
-      if (msg) {
-        banner.textContent = msg;
+      if (winners.length > 0) {
+        const text = winners.join(" · ");
+        banner.textContent = text;
         banner.classList.add("show");
-        if (msg !== lastWinMessage) {
-          lastWinMessage = msg;
+        if (text !== lastWinSignature) {
+          lastWinSignature = text;
           launchConfetti();
         }
       } else {
-        lastWinMessage = "";
+        lastWinSignature = "";
         banner.classList.remove("show");
       }
     }
@@ -1105,6 +1347,10 @@
       saveHost();
       renderHost(true);
       speakBall(nextNum, false);
+
+      // Sincroniza fila superior en otras pestañas del mismo navegador
+      pushCalledNumber(nextNum);
+      if (channel) channel.postMessage({ type: "called", num: nextNum });
     }
 
     function resetHost(ask = true) {
@@ -1123,6 +1369,7 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       saveHost();
       renderHost(false);
+      if (channel) channel.postMessage({ type: "reset" });
     }
 
     function renderHost(animateBall = false) {
@@ -1190,6 +1437,14 @@
         chip.textContent = `${letter}-${num}`;
         historyEl.appendChild(chip);
       });
+    }
+
+    if (channel) {
+      channel.onmessage = (ev) => {
+        if (!ev.data) return;
+        if (ev.data.type === "called") pushCalledNumber(ev.data.num);
+        if (ev.data.type === "reset") clearCalledStrip();
+      };
     }
 
     if ("speechSynthesis" in window) {
