@@ -46,7 +46,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 32px;
+      padding: 14px 10px 28px;
       overflow-x: hidden;
     }
 
@@ -70,36 +70,36 @@
 
     .container {
       width: 100%;
-      max-width: 680px;
+      max-width: 780px;
       position: relative;
       z-index: 2;
     }
 
     header {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .brand-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: rgba(255, 202, 58, 0.14);
       border: 1px solid rgba(255, 202, 58, 0.35);
       color: var(--gold);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     header h1 {
       margin: 0;
       font-family: "Outfit", sans-serif;
-      font-size: clamp(1.85rem, 6vw, 2.3rem);
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
       font-weight: 900;
       letter-spacing: -0.02em;
       background: linear-gradient(180deg, #ffffff 0%, #dce9f7 100%);
@@ -108,9 +108,9 @@
     }
 
     header p {
-      margin: 4px 0 0;
+      margin: 3px 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.86rem;
     }
 
     .tabs {
@@ -120,9 +120,9 @@
       background: rgba(6, 15, 27, 0.72);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      padding: 6px;
+      padding: 5px;
       border-radius: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .tab-btn {
@@ -130,9 +130,9 @@
       background: transparent;
       color: var(--muted);
       font-family: "Outfit", sans-serif;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      padding: 12px 10px;
+      padding: 10px 10px;
       border-radius: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -149,8 +149,8 @@
       background: var(--surface);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
+      border-radius: 22px;
+      padding: 14px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
@@ -168,22 +168,22 @@
     .called-strip-box {
       background: rgba(6, 15, 27, 0.56);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
     }
 
     .called-strip-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
     .called-strip-title {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -192,34 +192,34 @@
 
     .called-quick-add {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .called-input {
-      width: 86px;
+      width: 72px;
       background: var(--surface-strong);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 8px;
-      font-size: 0.82rem;
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     .called-row {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      min-height: 36px;
+      padding-bottom: 2px;
+      min-height: 30px;
       align-items: center;
       scrollbar-width: thin;
     }
 
     .called-empty {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
     .called-pill {
@@ -227,9 +227,9 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 3px 9px;
       font-family: "Outfit", sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: #fff;
     }
@@ -247,23 +247,26 @@
 
     .controls-top {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .controls-top {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls-top .control-box:last-child {
+        grid-column: 1 / -1;
       }
     }
 
     .control-box, .voice-box {
       background: rgba(6, 15, 27, 0.46);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
     }
 
     .controls-top .control-box {
@@ -271,17 +274,17 @@
     }
 
     .control-label {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.7px;
     }
 
     .mode-options, .count-options {
       display: grid;
-      gap: 6px;
+      gap: 5px;
     }
 
     .mode-options {
@@ -296,10 +299,10 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
-      border-radius: 11px;
-      padding: 9px 6px;
+      border-radius: 9px;
+      padding: 7px 5px;
       font-family: "Outfit", sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -309,76 +312,102 @@
       background: linear-gradient(135deg, var(--gold), var(--gold-deep));
       color: #191303;
       border-color: transparent;
-      box-shadow: 0 6px 16px rgba(255, 202, 58, 0.28);
+      box-shadow: 0 4px 12px rgba(255, 202, 58, 0.25);
     }
 
+    /* GRID DE CARTONES */
     .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .cards-grid.multi {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @media (max-width: 600px) {
-      .cards-grid.multi {
-        grid-template-columns: 1fr;
-      }
+    /* Vista compacta: todos en una misma pantalla (incluso en celular) */
+    .cards-grid.compact {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .cards-grid.compact.single-card {
+      grid-template-columns: 1fr;
     }
 
     .card-sheet {
       background: rgba(6, 15, 27, 0.42);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .cards-grid.compact .card-sheet {
+      padding: 6px;
+      border-radius: 12px;
     }
 
     .player-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
       color: var(--muted);
-      gap: 6px;
+      gap: 4px;
+    }
+
+    .cards-grid.compact .player-meta {
+      font-size: 0.66rem;
+      margin-bottom: 4px;
     }
 
     .badge {
       background: rgba(255, 202, 58, 0.16);
       border: 1px solid rgba(255, 202, 58, 0.35);
       color: var(--gold);
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       white-space: nowrap;
     }
 
-    .mini-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
+    .cards-grid.compact .badge {
+      font-size: 0.6rem;
+      padding: 1px 6px;
     }
 
     .bingo-header {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .cards-grid.compact .bingo-header {
+      gap: 2px;
+      margin-bottom: 2px;
     }
 
     .bingo-letter {
       font-family: "Outfit", sans-serif;
       color: #fff;
       font-weight: 900;
-      font-size: 1.05rem;
+      font-size: 1rem;
       text-align: center;
-      padding: 6px 0;
-      border-radius: 10px;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+      padding: 5px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .cards-grid.compact .bingo-letter {
+      font-size: 0.68rem;
+      padding: 2px 0;
+      border-radius: 5px;
+      box-shadow: none;
     }
 
     .bingo-letter:nth-child(1) { background: linear-gradient(180deg, #3b82f6, var(--col-b)); }
@@ -390,43 +419,69 @@
     .board {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      gap: 4px;
+    }
+
+    .cards-grid.compact .board {
+      gap: 2px;
     }
 
     .cell {
       background: var(--paper);
       color: var(--ink);
       border: 2px solid transparent;
-      border-radius: 11px;
+      border-radius: 10px;
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: "Outfit", sans-serif;
-      font-size: clamp(0.95rem, 3.6vw, 1.32rem);
+      font-size: clamp(0.9rem, 3.4vw, 1.25rem);
       font-weight: 800;
       cursor: pointer;
       user-select: none;
-      box-shadow: 0 3px 0 rgba(15, 37, 61, 0.28);
-      transition: transform 0.1s ease, background 0.18s ease, color 0.18s ease;
+      box-shadow: 0 2px 0 rgba(15, 37, 61, 0.28);
+      transition: transform 0.08s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .cards-grid.compact .cell {
+      border-width: 1px;
+      border-radius: 5px;
+      font-size: clamp(0.64rem, 2.55vw, 0.92rem);
+      box-shadow: none;
     }
 
     .cell:active {
-      transform: translateY(2px);
+      transform: translateY(1px);
     }
 
     .cell.free {
       background: linear-gradient(160deg, #fef3c7, #fde68a);
       color: #78350f;
-      font-size: clamp(0.62rem, 2.2vw, 0.78rem);
-      letter-spacing: 0.4px;
+      font-size: clamp(0.58rem, 2vw, 0.72rem);
+      letter-spacing: 0.3px;
+    }
+
+    .cards-grid.compact .cell.free {
+      font-size: clamp(0.46rem, 1.7vw, 0.62rem);
+      letter-spacing: 0;
     }
 
     .cell.marked {
       background: linear-gradient(160deg, #ff595e, #e11d48);
       color: #fff;
       border-color: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 3px 0 #9f1239;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .cards-grid.compact .mini-actions {
+      gap: 3px;
+      margin-top: 4px;
     }
 
     .win-banner {
@@ -434,11 +489,11 @@
       background: linear-gradient(135deg, #ffca3a, #f59e0b);
       color: #1c1302;
       text-align: center;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       font-family: "Outfit", sans-serif;
       font-weight: 900;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       margin-bottom: 10px;
       box-shadow: 0 6px 18px rgba(255, 202, 58, 0.28);
     }
@@ -633,24 +688,31 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     button.btn {
       border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 13px;
+      padding: 11px 12px;
       font-family: "Outfit", sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.2s ease;
     }
 
     button.btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      border-radius: 7px;
+      flex: 1;
+    }
+
+    .cards-grid.compact button.btn-sm {
+      padding: 3px 5px;
+      font-size: 0.62rem;
+      border-radius: 5px;
     }
 
     button.btn:active {
@@ -720,8 +782,8 @@
     }
 
     footer {
-      margin-top: 16px;
-      font-size: 0.8rem;
+      margin-top: 14px;
+      font-size: 0.78rem;
       color: var(--muted);
       text-align: center;
     }
@@ -745,7 +807,6 @@
 
     <!-- MODO JUGADOR -->
     <section class="panel active" id="panel-player">
-      <!-- Fila superior de números nombrados -->
       <div class="called-strip-box">
         <div class="called-strip-head">
           <span class="called-strip-title">📣 Números nombrados (<span id="called-count">0</span>)</span>
@@ -762,7 +823,7 @@
 
       <div class="controls-top">
         <div class="control-box">
-          <div class="control-label">Cantidad de cartones</div>
+          <div class="control-label">Cartones</div>
           <div class="count-options">
             <button type="button" class="count-btn active" data-count="1" onclick="setCardCount(1)">1</button>
             <button type="button" class="count-btn" data-count="2" onclick="setCardCount(2)">2</button>
@@ -772,17 +833,25 @@
         </div>
 
         <div class="control-box">
-          <div class="control-label">Objetivo de victoria</div>
+          <div class="control-label">Victoria</div>
           <div class="mode-options">
-            <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Línea / Bingo</button>
-            <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola llena</button>
+            <button type="button" class="mode-btn" id="mode-line" onclick="setWinMode('line')">Línea</button>
+            <button type="button" class="mode-btn active" id="mode-full" onclick="setWinMode('full')">Cartola</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-label">Pantalla</div>
+          <div class="mode-options">
+            <button type="button" class="mode-btn" id="view-normal" onclick="setCompactView(false)">Normal</button>
+            <button type="button" class="mode-btn active" id="view-compact" onclick="setCompactView(true)">1 pantalla</button>
           </div>
         </div>
       </div>
 
       <div class="win-banner" id="win-banner"></div>
 
-      <div class="cards-grid" id="cards-grid"></div>
+      <div class="cards-grid compact" id="cards-grid"></div>
 
       <div class="actions">
         <button class="btn btn-secondary" onclick="clearAllMarks()">Limpiar marcas</button>
@@ -849,14 +918,14 @@
     </section>
 
     <footer>
-      Hasta 4 cartones por jugador · Fila superior con historial de números nombrados.
+      Usa "1 pantalla" para ver hasta 4 cartones juntos sin bajar · Fila superior con historial.
     </footer>
   </div>
 
   <script>
     const FREE_INDEX = 12;
     const MAX_CARDS = 4;
-    const STORAGE_PLAYER = "bingo_clasico_player_v5";
+    const STORAGE_PLAYER = "bingo_clasico_player_v6";
     const STORAGE_HOST = "bingo_clasico_host_v6";
 
     const RANGES = [
@@ -875,8 +944,9 @@
     let playerState = {
       cardCount: 1,
       winMode: "full",
-      cards: [],          // hasta 4 cartones: { cardId, grid, marked }
-      calledNums: []      // fila superior de números nombrados (más reciente primero)
+      compactView: true,
+      cards: [],
+      calledNums: []
     };
 
     let hostState = {
@@ -1119,6 +1189,7 @@
           playerState = {
             cardCount: Math.min(MAX_CARDS, Math.max(1, saved.cardCount || 1)),
             winMode: saved.winMode || "full",
+            compactView: saved.compactView !== undefined ? !!saved.compactView : true,
             cards: saved.cards.slice(0, MAX_CARDS),
             calledNums: Array.isArray(saved.calledNums) ? saved.calledNums : []
           };
@@ -1147,6 +1218,12 @@
 
     function setWinMode(winMode) {
       playerState.winMode = winMode;
+      savePlayer();
+      renderPlayer();
+    }
+
+    function setCompactView(isCompact) {
+      playerState.compactView = !!isCompact;
       savePlayer();
       renderPlayer();
     }
@@ -1251,9 +1328,13 @@
       });
       document.getElementById("mode-line").classList.toggle("active", playerState.winMode === "line");
       document.getElementById("mode-full").classList.toggle("active", playerState.winMode === "full");
+      document.getElementById("view-normal").classList.toggle("active", !playerState.compactView);
+      document.getElementById("view-compact").classList.toggle("active", playerState.compactView);
 
       const gridEl = document.getElementById("cards-grid");
-      gridEl.classList.toggle("multi", playerState.cardCount >= 2);
+      gridEl.classList.toggle("multi", !playerState.compactView && playerState.cardCount >= 2);
+      gridEl.classList.toggle("compact", playerState.compactView);
+      gridEl.classList.toggle("single-card", playerState.compactView && playerState.cardCount === 1);
       gridEl.innerHTML = "";
 
       const winners = [];
@@ -1268,8 +1349,8 @@
 
         sheet.innerHTML = `
           <div class="player-meta">
-            <span>Cartón ${cIdx + 1} · #<strong>${card.cardId}</strong></span>
-            <span class="badge">${card.marked.length} / 25</span>
+            <span>#${card.cardId}</span>
+            <span class="badge">${card.marked.length}/25</span>
           </div>
           <div class="bingo-header">
             <div class="bingo-letter">B</div>
@@ -1281,7 +1362,7 @@
           <div class="board" id="board-${cIdx}"></div>
           <div class="mini-actions">
             <button type="button" class="btn btn-secondary btn-sm" onclick="clearCardAt(${cIdx})">Limpiar</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="newCardAt(${cIdx})">Renovar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="newCardAt(${cIdx})">Nuevo</button>
           </div>
         `;
 
@@ -1348,7 +1429,6 @@
       renderHost(true);
       speakBall(nextNum, false);
 
-      // Sincroniza fila superior en otras pestañas del mismo navegador
       pushCalledNumber(nextNum);
       if (channel) channel.postMessage({ type: "called", num: nextNum });
     }
