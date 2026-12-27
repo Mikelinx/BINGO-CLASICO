@@ -597,6 +597,12 @@
       font-weight: 600;
     }
 
+    .voice-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
     .draw-stage {
       background:
         radial-gradient(circle at 50% 35%, rgba(255, 202, 58, 0.14), transparent 65%),
@@ -709,6 +715,11 @@
       font-size: 0.72rem;
       border-radius: 7px;
       flex: 1;
+    }
+
+    .voice-controls button.btn-sm,
+    .called-quick-add button.btn-sm {
+      flex: 0 0 auto;
     }
 
     .cards-grid.compact button.btn-sm {
@@ -886,13 +897,14 @@
             🔊 Cantar en voz alta
           </label>
           <div class="voice-controls">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="testVoice()">▶ Probar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-test-voice" onclick="testVoice()">▶ Probar</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-repeat" onclick="repeatLast()">🔁 Repetir</button>
           </div>
         </div>
         <select id="voice-select" class="voice-select" onchange="changeVoice()" aria-label="Seleccionar voz en español">
-          <option value="">Buscando voces en español...</option>
+          <option value="">Voz del sistema (es-CL / es-ES)</option>
         </select>
+        <div class="voice-status" id="voice-status">Listo para probar audio (incluye tono de respaldo si el equipo no tiene voz TTS).</div>
       </div>
 
       <div class="draw-stage">
@@ -928,7 +940,7 @@
     const FREE_INDEX = 12;
     const MAX_CARDS = 4;
     const STORAGE_PLAYER = "bingo_clasico_player_v6";
-    const STORAGE_HOST = "bingo_clasico_host_v7";
+    const STORAGE_HOST = "bingo_clasico_host_v8";
 
     const RANGES = [
       { letter: "B", min: 1, max: 15 },
@@ -942,6 +954,8 @@
 
     let availableSpanishVoices = [];
     let lastWinSignature = "";
+    let activeUtterance = null;
+    let audioCtx = null;
 
     let playerState = {
       cardCount: 1,
@@ -1098,7 +1112,37 @@
       requestAnimationFrame(tick);
     }
 
-    /* ---------- VOZ ---------- */
+    /* ---------- VOZ + RESPALDO WEB AUDIO ---------- */
+    function setVoiceStatus(msg) {
+      const el = document.getElementById("voice-status");
+      if (el) el.textContent = msg;
+    }
+
+    function playChimeFallback() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [659.25, 880]; // Mi5 -> La5
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.3);
+        });
+      } catch (_) {}
+    }
+
     function scoreSpanishVoice(voice) {
       const lang = (voice.lang || "").toLowerCase();
       const name = (voice.name || "").toLowerCase();
@@ -1113,8 +1157,9 @@
 
     function populateVoices() {
       const select = document.getElementById("voice-select");
+      if (!select) return;
       if (!("speechSynthesis" in window)) {
-        select.innerHTML = `<option value="">Voz no soportada en este navegador</option>`;
+        select.innerHTML = `<option value="">Voz no soportada (usa tono de respaldo)</option>`;
         return;
       }
       const allVoices = window.speechSynthesis.getVoices() || [];
@@ -1123,7 +1168,7 @@
         .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
 
       if (availableSpanishVoices.length === 0) {
-        select.innerHTML = `<option value="">Voz española por defecto del sistema</option>`;
+        select.innerHTML = `<option value="">Voz del sistema (es-CL / es-ES)</option>`;
         return;
       }
       const savedExists = availableSpanishVoices.some(v => v.voiceURI === hostState.voiceURI);
@@ -1144,34 +1189,74 @@
 
     function speakBall(num, force = false) {
       if (!force && !hostState.voiceEnabled) return;
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const letter = getLetterForNumber(num);
-      const utterance = new SpeechSynthesisUtterance(`Letra ${letter}, ${num}`);
-      const chosen = availableSpanishVoices.find(v => v.voiceURI === hostState.voiceURI) || availableSpanishVoices[0];
-      if (chosen) {
-        utterance.voice = chosen;
-        utterance.lang = chosen.lang;
-      } else {
-        utterance.lang = "es-ES";
+      const letter = getLetterForNumber(num) || "B";
+      const phrase = `Letra ${letter}, ${num}`;
+
+      playChimeFallback();
+
+      if (!("speechSynthesis" in window)) {
+        setVoiceStatus("Síntesis de voz no disponible; se reprodujo tono de respaldo.");
+        return;
       }
-      utterance.rate = 0.94;
-      window.speechSynthesis.speak(utterance);
+
+      try {
+        const synth = window.speechSynthesis;
+        synth.cancel();
+        if (synth.paused) synth.resume();
+
+        const utterance = new SpeechSynthesisUtterance(phrase);
+        const chosen = availableSpanishVoices.find(v => v.voiceURI === hostState.voiceURI) || availableSpanishVoices[0];
+        if (chosen) {
+          utterance.voice = chosen;
+          utterance.lang = chosen.lang;
+        } else {
+          utterance.lang = "es-CL";
+        }
+        utterance.rate = 0.94;
+        utterance.volume = 1;
+
+        let started = false;
+        utterance.onstart = () => {
+          started = true;
+          setVoiceStatus(`Cantando: ${letter}-${num}`);
+        };
+        utterance.onerror = () => {
+          setVoiceStatus("El navegador bloqueó o no tiene voz TTS; se usó tono de respaldo.");
+        };
+
+        activeUtterance = utterance;
+        setTimeout(() => {
+          try {
+            synth.speak(utterance);
+            setTimeout(() => {
+              if (!started) {
+                setVoiceStatus("Sin voz TTS activa en este equipo (tono de respaldo reproducido).");
+              }
+            }, 900);
+          } catch (_) {
+            setVoiceStatus("Error al iniciar voz; se usó tono de respaldo.");
+          }
+        }, 40);
+      } catch (_) {
+        setVoiceStatus("Error de audio; se usó tono de respaldo.");
+      }
     }
 
     function testVoice() {
-      const sample = hostState.drawn.length > 0 ? hostState.drawn[0] : 24;
+      const sample = (hostState.drawn && hostState.drawn.length > 0) ? hostState.drawn[0] : 24;
       speakBall(sample, true);
     }
 
     function toggleVoice() {
       hostState.voiceEnabled = document.getElementById("voice-enabled").checked;
       saveHost();
-      if (!hostState.voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (!hostState.voiceEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
     }
 
     function repeatLast() {
-      if (hostState.drawn.length === 0) return;
+      if (!hostState.drawn || hostState.drawn.length === 0) return;
       speakBall(hostState.drawn[0], true);
     }
 
@@ -1454,7 +1539,9 @@
         voiceEnabled: hostState.voiceEnabled !== undefined ? hostState.voiceEnabled : true,
         voiceURI: hostState.voiceURI || ""
       };
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
       saveHost();
       renderHost(false);
       if (channel) channel.postMessage({ type: "reset" });
