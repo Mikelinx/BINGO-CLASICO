@@ -267,6 +267,8 @@
       border-radius: 14px;
       padding: 9px 10px;
       margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
     }
 
     .controls-top .control-box {
@@ -327,7 +329,6 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Vista compacta: todos en una misma pantalla (incluso en celular) */
     .cards-grid.compact {
       grid-template-columns: repeat(2, 1fr);
       gap: 7px;
@@ -520,11 +521,12 @@
       background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       border-radius: 10px;
-      padding: 9px 0;
+      padding: 10px 0;
       font-family: "Outfit", sans-serif;
       font-size: 0.95rem;
       font-weight: 900;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .filter-btn.active {
@@ -801,8 +803,8 @@
     </header>
 
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" id="tab-player" onclick="switchMode('player')">📱 Modo Jugador</button>
-      <button class="tab-btn" id="tab-host" onclick="switchMode('host')">🎤 Modo Anfitrión</button>
+      <button type="button" class="tab-btn active" id="tab-player" onclick="switchMode('player')">📱 Modo Jugador</button>
+      <button type="button" class="tab-btn" id="tab-host" onclick="switchMode('host')">🎤 Modo Anfitrión</button>
     </div>
 
     <!-- MODO JUGADOR -->
@@ -854,8 +856,8 @@
       <div class="cards-grid compact" id="cards-grid"></div>
 
       <div class="actions">
-        <button class="btn btn-secondary" onclick="clearAllMarks()">Limpiar marcas</button>
-        <button class="btn btn-primary" onclick="newAllCards()">Nuevos cartones</button>
+        <button type="button" class="btn btn-secondary" onclick="clearAllMarks()">Limpiar marcas</button>
+        <button type="button" class="btn btn-primary" onclick="newAllCards()">Nuevos cartones</button>
       </div>
     </section>
 
@@ -863,13 +865,13 @@
     <section class="panel" id="panel-host">
       <div class="control-box">
         <div class="control-label">Elegir letra del sorteo</div>
-        <div class="filter-grid">
-          <button type="button" class="filter-btn active" data-letter="ALL" onclick="setHostLetter('ALL')">Todas</button>
-          <button type="button" class="filter-btn" data-letter="B" onclick="setHostLetter('B')">B</button>
-          <button type="button" class="filter-btn" data-letter="I" onclick="setHostLetter('I')">I</button>
-          <button type="button" class="filter-btn" data-letter="N" onclick="setHostLetter('N')">N</button>
-          <button type="button" class="filter-btn" data-letter="G" onclick="setHostLetter('G')">G</button>
-          <button type="button" class="filter-btn" data-letter="O" onclick="setHostLetter('O')">O</button>
+        <div class="filter-grid" id="host-filter-grid">
+          <button type="button" class="filter-btn active" data-letter="ALL">Todas</button>
+          <button type="button" class="filter-btn" data-letter="B">B</button>
+          <button type="button" class="filter-btn" data-letter="I">I</button>
+          <button type="button" class="filter-btn" data-letter="N">N</button>
+          <button type="button" class="filter-btn" data-letter="G">G</button>
+          <button type="button" class="filter-btn" data-letter="O">O</button>
         </div>
         <div class="filter-note">
           <span id="letter-range-info">Rango: 1–75</span>
@@ -906,8 +908,8 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary" id="btn-draw" onclick="drawNext()">🎲 Cantar balota</button>
-        <button class="btn btn-danger" onclick="resetHost()">↺ Reiniciar bombo</button>
+        <button type="button" class="btn btn-primary" id="btn-draw" onclick="drawNext()">🎲 Cantar balota</button>
+        <button type="button" class="btn btn-danger" onclick="resetHost()">↺ Reiniciar bombo</button>
       </div>
 
       <div class="history-title">
@@ -926,7 +928,7 @@
     const FREE_INDEX = 12;
     const MAX_CARDS = 4;
     const STORAGE_PLAYER = "bingo_clasico_player_v6";
-    const STORAGE_HOST = "bingo_clasico_host_v6";
+    const STORAGE_HOST = "bingo_clasico_host_v7";
 
     const RANGES = [
       { letter: "B", min: 1, max: 15 },
@@ -1418,6 +1420,12 @@
       return hostState.pool.filter(n => getLetterForNumber(n) === hostState.selectedLetter);
     }
 
+    function setHostLetter(letter) {
+      hostState.selectedLetter = letter || "ALL";
+      saveHost();
+      renderHost(false);
+    }
+
     function drawNext() {
       const filtered = getFilteredPool();
       if (filtered.length === 0) return;
@@ -1460,7 +1468,7 @@
       document.getElementById("voice-enabled").checked = !!hostState.voiceEnabled;
       document.getElementById("btn-repeat").disabled = hostState.drawn.length === 0;
 
-      document.querySelectorAll(".filter-btn").forEach(btn => {
+      document.querySelectorAll("#host-filter-grid .filter-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.letter === selected);
       });
 
@@ -1518,6 +1526,13 @@
         historyEl.appendChild(chip);
       });
     }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("#host-filter-grid .filter-btn");
+      if (!btn) return;
+      e.preventDefault();
+      setHostLetter(btn.dataset.letter || "ALL");
+    });
 
     if (channel) {
       channel.onmessage = (ev) => {
